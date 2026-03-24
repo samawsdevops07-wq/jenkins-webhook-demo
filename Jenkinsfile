@@ -2,15 +2,21 @@ pipeline {
     agent any
 
     stages {
-        stage('Checkout Info') {
+        stage('Checkout') {
             steps {
-                echo "Triggered via Webhook!"
+                checkout scm
+            }
+        }
+
+        stage('Hello') {
+            steps {
+                echo "Hello - Webhook is working!"
             }
         }
 
         stage('Build') {
             steps {
-                echo "Building project..."
+                echo "Building application..."
             }
         }
 
